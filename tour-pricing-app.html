@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Pricing Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #5e60ce 0%, #6930c3 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8f9fa;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #495057;
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #5e60ce;
+            border-bottom: 3px solid #5e60ce;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-section h3 {
+            color: #5e60ce;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #5e60ce;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #5e60ce 0%, #6930c3 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(94, 96, 206, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #43aa8b 0%, #277da1 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e63946 0%, #dc2f02 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .cost-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cost-item:hover {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .cost-details {
+            flex: 1;
+        }
+
+        .cost-amount {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #5e60ce;
+        }
+
+        .pricing-table {
+            overflow-x: auto;
+        }
+
+        .pricing-table table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .pricing-table th {
+            background: linear-gradient(135deg, #5e60ce 0%, #6930c3 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .pricing-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .pricing-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .profit-positive {
+            color: #43aa8b;
+            font-weight: bold;
+        }
+
+        .profit-negative {
+            color: #e63946;
+            font-weight: bold;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .summary-card h4 {
+            color: #6c757d;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #5e60ce;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .help-text {
+            font-size: 0.85em;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .exchange-rate-box {
+            background: #e7f3ff;
+            border: 2px solid #0066cc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗺️ Tour Pricing Calculator</h1>
+            <p>Professional tour cost calculation and pricing tool</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('basic')">Basic Information</button>
+            <button class="nav-tab" onclick="switchTab('operator')">Tour Operator</button>
+            <button class="nav-tab" onclick="switchTab('hotels')">Hotels</button>
+            <button class="nav-tab" onclick="switchTab('transport')">Transport</button>
+            <button class="nav-tab" onclick="switchTab('meals')">Meals & Misc</button>
+            <button class="nav-tab" onclick="switchTab('leader')">Leader Costs</button>
+            <button class="nav-tab" onclick="switchTab('pricing')">Pricing Analysis</button>
+        </div>
+
+        <div class="content">
+            <!-- Basic Information Tab -->
+            <div id="basic" class="tab-content active">
+                <div class="form-section">
+                    <h3>Tour Details</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tour Name</label>
+                            <input type="text" id="tourName" placeholder="e.g., Mont Blanc Adventure">
+                        </div>
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" id="startDate">
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" id="endDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Nights</label>
+                            <input type="number" id="numNights" placeholder="11" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Minimum Group Size</label>
+                            <input type="number" id="minGroup" placeholder="6" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Maximum Group Size</label>
+                            <input type="number" id="maxGroup" placeholder="14" min="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section exchange-rate-box">
+                    <h3>Currency Exchange Rates</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Primary Foreign Currency</label>
+                            <select id="currency1">
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - British Pound</option>
+                                <option value="CHF">CHF - Swiss Franc</option>
+                                <option value="JPY">JPY - Japanese Yen</option>
+                                <option value="AUD">AUD - Australian Dollar</option>
+                                <option value="CAD">CAD - Canadian Dollar</option>
+                                <option value="NZD">NZD - New Zealand Dollar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Exchange Rate (Foreign to USD)</label>
+                            <input type="number" id="exchangeRate1" placeholder="0.94" step="0.01">
+                            <div class="help-text">Buy rate: How many foreign units equal 1 USD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tour Operator Tab -->
+            <div id="operator" class="tab-content">
+                <div class="form-section">
+                    <h3>Tour Operator Costs</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Operator Name</label>
+                            <input type="text" id="operatorName" placeholder="Local Tour Company">
+                        </div>
+                        <div class="form-group">
+                            <label>Double Room Rate (Foreign Currency)</label>
+                            <input type="number" id="operatorRateFor" placeholder="2800" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>USD Per Person Rate</label>
+                            <input type="number" id="operatorRateUsd" placeholder="2632" step="0.01" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Free of Charge (FOC) Discount</label>
+                            <input type="number" id="operatorFoc" placeholder="0" step="0.01">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="calculateOperatorCost()">Calculate USD Rate</button>
+                </div>
+            </div>
+
+            <!-- Hotels Tab -->
+            <div id="hotels" class="tab-content">
+                <div class="form-section">
+                    <h3>Hotel Accommodations</h3>
+                    <button class="btn btn-primary" onclick="addHotel()">+ Add Hotel</button>
+                    <div id="hotelList" style="margin-top: 20px;"></div>
+                    <div class="summary-card" style="margin-top: 20px;">
+                        <h4>Total Hotel Cost</h4>
+                        <div class="value" id="totalHotelCost">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transport Tab -->
+            <div id="transport" class="tab-content">
+                <div class="form-section">
+                    <h3>Transportation Costs</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Van/Bus Daily Rate (USD)</label>
+                            <input type="number" id="transportDaily" placeholder="250" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Days</label>
+                            <input type="number" id="transportDays" placeholder="12" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Fuel Estimate (USD)</label>
+                            <input type="number" id="transportFuel" placeholder="500" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Driver Accommodation (USD)</label>
+                            <input type="number" id="driverAccom" placeholder="0" step="0.01">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="calculateTransport()">Calculate Transport Cost</button>
+                    <div class="summary-card" style="margin-top: 20px;">
+                        <h4>Total Transport Cost</h4>
+                        <div class="value" id="totalTransportCost">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meals & Misc Tab -->
+            <div id="meals" class="tab-content">
+                <div class="form-section">
+                    <h3>Meals</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Meals Per Day Per Person (USD)</label>
+                            <input type="number" id="mealsDaily" placeholder="50" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Meal Days</label>
+                            <input type="number" id="mealDays" placeholder="2" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Fixed Tour Costs</h3>
+                    <div id="fixedCostsList"></div>
+                    <button class="btn btn-primary" onclick="addFixedCost()">+ Add Fixed Cost</button>
+                </div>
+
+                <div class="form-section">
+                    <h3>Per Person Costs</h3>
+                    <div id="perPersonCostsList"></div>
+                    <button class="btn btn-primary" onclick="addPerPersonCost()">+ Add Per Person Cost</button>
+                </div>
+            </div>
+
+            <!-- Leader Costs Tab -->
+            <div id="leader" class="tab-content">
+                <div class="form-section">
+                    <h3>Tour Leader Costs</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Leader Daily Salary (USD)</label>
+                            <input type="number" id="leaderSalary" placeholder="100" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Days</label>
+                            <input type="number" id="leaderDays" placeholder="12" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Leader Accommodation (USD)</label>
+                            <input type="number" id="leaderAccom" placeholder="2632" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Leader Airfare (USD)</label>
+                            <input type="number" id="leaderAirfare" placeholder="800" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Leader Meals (USD)</label>
+                            <input type="number" id="leaderMeals" placeholder="100" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Leaders</label>
+                            <input type="number" id="numLeaders" placeholder="1" min="1" max="2">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="calculateLeaderCost()">Calculate Leader Cost</button>
+                    <div class="summary-card" style="margin-top: 20px;">
+                        <h4>Total Leader Cost</h4>
+                        <div class="value" id="totalLeaderCost">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Analysis Tab -->
+            <div id="pricing" class="tab-content">
+                <div class="form-section">
+                    <h3>Tour Pricing Strategy</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Base Tour Fee (USD)</label>
+                            <input type="number" id="baseTourFee" placeholder="5500" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Institutional Increase (USD)</label>
+                            <input type="number" id="institutionalIncrease" placeholder="50" step="1">
+                            <div class="help-text">$50 for ≤14 days, $75 for 15-24 days, $100 for ≥25 days</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Single Supplement Fee (USD)</label>
+                            <input type="number" id="singleSupplement" placeholder="800" step="1">
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="calculatePricing()">Generate Pricing Analysis</button>
+                </div>
+
+                <div class="pricing-table" id="pricingResults" style="display: none;">
+                    <h3>Pricing Analysis by Group Size</h3>
+                    <table id="pricingTable">
+                        <thead>
+                            <tr>
+                                <th>Group Size</th>
+                                <th>Cost Per Person</th>
+                                <th>Tour Fee</th>
+                                <th>Final Fee</th>
+                                <th>Total Revenue</th>
+                                <th>Total Cost</th>
+                                <th>Profit</th>
+                                <th>Margin %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pricingTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="summary-cards" id="pricingSummary" style="display: none;">
+                    <div class="summary-card">
+                        <h4>Break-Even Point</h4>
+                        <div class="value" id="breakEven">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Optimal Group Size</h4>
+                        <div class="value" id="optimalSize">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Max Profit</h4>
+                        <div class="value" id="maxProfit">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Recommended Fee</h4>
+                        <div class="value" id="recommendedFee">-</div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="exportData()">📊 Export to Excel</button>
+                    <button class="btn btn-primary" onclick="saveData()">💾 Save Configuration</button>
+                    <button class="btn btn-secondary" onclick="loadData()">📂 Load Configuration</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global data structure to store all tour information
+        let tourData = {
+            basic: {
+                name: '',
+                startDate: '',
+                endDate: '',
+                nights: 11,
+                minGroup: 6,
+                maxGroup: 14,
+                currency: 'EUR',
+                exchangeRate: 0.94
+            },
+            operator: {
+                name: '',
+                rateFor: 0,
+                rateUsd: 0,
+                foc: 0
+            },
+            hotels: [],
+            transport: {
+                dailyRate: 0,
+                days: 0,
+                fuel: 0,
+                driverAccom: 0,
+                total: 0
+            },
+            meals: {
+                dailyRate: 50,
+                days: 2,
+                total: 0
+            },
+            fixedCosts: [
+                { name: 'Guide Insurance', amount: 380 },
+                { name: 'Extra hotel night guide', amount: 200 },
+                { name: 'Guide pre-trip meals', amount: 100 },
+                { name: 'Taxis', amount: 150 },
+                { name: 'Local guide tip', amount: 800 }
+            ],
+            perPersonCosts: [
+                { name: 'Funicular Ride', amount: 50 },
+                { name: 'Drinks', amount: 50 }
+            ],
+            leader: {
+                salary: 100,
+                days: 12,
+                accommodation: 2632,
+                airfare: 800,
+                meals: 100,
+                numLeaders: 1,
+                total: 0
+            },
+            pricing: {
+                baseFee: 5500,
+                institutionalIncrease: 50,
+                singleSupplement: 800
+            }
+        };
+
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(navTab => {
+                navTab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to selected nav tab
+            event.target.classList.add('active');
+        }
+
+        // Calculate tour operator cost in USD
+        function calculateOperatorCost() {
+            const rateFor = parseFloat(document.getElementById('operatorRateFor').value) || 0;
+            const exchangeRate = parseFloat(document.getElementById('exchangeRate1').value) || 1;
+            
+            const rateUsd = rateFor / exchangeRate;
+            document.getElementById('operatorRateUsd').value = rateUsd.toFixed(2);
+            
+            tourData.operator.rateFor = rateFor;
+            tourData.operator.rateUsd = rateUsd;
+            
+            updateSummary();
+        }
+
+        // Hotel management
+        let hotelCount = 0;
+        
+        function addHotel() {
+            hotelCount++;
+            const hotelDiv = document.createElement('div');
+            hotelDiv.className = 'cost-item';
+            hotelDiv.id = `hotel_${hotelCount}`;
+            hotelDiv.innerHTML = `
+                <div class="cost-details">
+                    <input type="text" placeholder="Hotel Name" id="hotelName_${hotelCount}" style="margin-right: 10px;">
+                    <input type="number" placeholder="Nights" id="hotelNights_${hotelCount}" style="width: 80px; margin-right: 10px;">
+                    <input type="number" placeholder="Rate DBL" id="hotelRate_${hotelCount}" style="width: 100px; margin-right: 10px;">
+                    <select id="hotelCurrency_${hotelCount}" style="width: 80px;">
+                        <option value="USD">USD</option>
+                        <option value="FOR">Foreign</option>
+                    </select>
+                </div>
+                <button class="btn btn-danger" onclick="removeHotel(${hotelCount})">Remove</button>
+            `;
+            document.getElementById('hotelList').appendChild(hotelDiv);
+        }
+        
+        function removeHotel(id) {
+            document.getElementById(`hotel_${id}`).remove();
+            calculateHotelTotal();
+        }
+        
+        function calculateHotelTotal() {
+            let total = 0;
+            const hotels = document.querySelectorAll('[id^="hotel_"]');
+            
+            hotels.forEach(hotel => {
+                const id = hotel.id.split('_')[1];
+                const nights = parseFloat(document.getElementById(`hotelNights_${id}`).value) || 0;
+                const rate = parseFloat(document.getElementById(`hotelRate_${id}`).value) || 0;
+                const currency = document.getElementById(`hotelCurrency_${id}`).value;
+                
+                let costUsd = rate * nights;
+                if (currency === 'FOR') {
+                    const exchangeRate = parseFloat(document.getElementById('exchangeRate1').value) || 1;
+                    costUsd = costUsd / exchangeRate;
+                }
+                
+                total += costUsd;
+            });
+            
+            document.getElementById('totalHotelCost').textContent = `$${total.toFixed(2)}`;
+            return total;
+        }
+
+        // Transport calculations
+        function calculateTransport() {
+            const dailyRate = parseFloat(document.getElementById('transportDaily').value) || 0;
+            const days = parseFloat(document.getElementById('transportDays').value) || 0;
+            const fuel = parseFloat(document.getElementById('transportFuel').value) || 0;
+            const driverAccom = parseFloat(document.getElementById('driverAccom').value) || 0;
+            
+            const total = (dailyRate * days) + fuel + driverAccom;
+            
+            tourData.transport = {
+                dailyRate,
+                days,
+                fuel,
+                driverAccom,
+                total
+            };
+            
+            document.getElementById('totalTransportCost').textContent = `$${total.toFixed(2)}`;
+            updateSummary();
+        }
+
+        // Fixed costs management
+        let fixedCostCount = 0;
+        
+        function addFixedCost() {
+            fixedCostCount++;
+            const costDiv = document.createElement('div');
+            costDiv.className = 'cost-item';
+            costDiv.id = `fixed_${fixedCostCount}`;
+            costDiv.innerHTML = `
+                <div class="cost-details">
+                    <input type="text" placeholder="Cost Description" id="fixedName_${fixedCostCount}" style="margin-right: 10px;">
+                    <input type="number" placeholder="Amount USD" id="fixedAmount_${fixedCostCount}" style="width: 150px;">
+                </div>
+                <button class="btn btn-danger" onclick="removeFixedCost(${fixedCostCount})">Remove</button>
+            `;
+            document.getElementById('fixedCostsList').appendChild(costDiv);
+        }
+        
+        function removeFixedCost(id) {
+            document.getElementById(`fixed_${id}`).remove();
+        }
+
+        // Per person costs management
+        let perPersonCostCount = 0;
+        
+        function addPerPersonCost() {
+            perPersonCostCount++;
+            const costDiv = document.createElement('div');
+            costDiv.className = 'cost-item';
+            costDiv.id = `perPerson_${perPersonCostCount}`;
+            costDiv.innerHTML = `
+                <div class="cost-details">
+                    <input type="text" placeholder="Cost Description" id="ppName_${perPersonCostCount}" style="margin-right: 10px;">
+                    <input type="number" placeholder="Amount USD" id="ppAmount_${perPersonCostCount}" style="width: 150px;">
+                </div>
+                <button class="btn btn-danger" onclick="removePerPersonCost(${perPersonCostCount})">Remove</button>
+            `;
+            document.getElementById('perPersonCostsList').appendChild(costDiv);
+        }
+        
+        function removePerPersonCost(id) {
+            document.getElementById(`perPerson_${id}`).remove();
+        }
+
+        // Leader cost calculations
+        function calculateLeaderCost() {
+            const salary = parseFloat(document.getElementById('leaderSalary').value) || 0;
+            const days = parseFloat(document.getElementById('leaderDays').value) || 0;
+            const accommodation = parseFloat(document.getElementById('leaderAccom').value) || 0;
+            const airfare = parseFloat(document.getElementById('leaderAirfare').value) || 0;
+            const meals = parseFloat(document.getElementById('leaderMeals').value) || 0;
+            const numLeaders = parseFloat(document.getElementById('numLeaders').value) || 1;
+            
+            const totalPerLeader = (salary * days) + accommodation + airfare + meals;
+            const total = totalPerLeader * numLeaders;
+            
+            tourData.leader = {
+                salary,
+                days,
+                accommodation,
+                airfare,
+                meals,
+                numLeaders,
+                total
+            };
+            
+            document.getElementById('totalLeaderCost').textContent = `$${total.toFixed(2)}`;
+            updateSummary();
+        }
+
+        // Main pricing calculation
+        function calculatePricing() {
+            // Get all input values
+            const baseFee = parseFloat(document.getElementById('baseTourFee').value) || 5500;
+            const institutionalIncrease = parseFloat(document.getElementById('institutionalIncrease').value) || 50;
+            const minGroup = parseInt(document.getElementById('minGroup').value) || 6;
+            const maxGroup = parseInt(document.getElementById('maxGroup').value) || 14;
+            
+            // Calculate fixed costs
+            let totalFixedCosts = 0;
+            tourData.fixedCosts.forEach(cost => {
+                totalFixedCosts += cost.amount;
+            });
+            
+            // Add any additional fixed costs from the form
+            const fixedCosts = document.querySelectorAll('[id^="fixed_"]');
+            fixedCosts.forEach(cost => {
+                const id = cost.id.split('_')[1];
+                const amount = parseFloat(document.getElementById(`fixedAmount_${id}`).value) || 0;
+                totalFixedCosts += amount;
+            });
+            
+            // Calculate per person costs
+            let totalPerPersonCosts = 0;
+            tourData.perPersonCosts.forEach(cost => {
+                totalPerPersonCosts += cost.amount;
+            });
+            
+            // Add any additional per person costs from the form
+            const ppCosts = document.querySelectorAll('[id^="perPerson_"]');
+            ppCosts.forEach(cost => {
+                const id = cost.id.split('_')[1];
+                const amount = parseFloat(document.getElementById(`ppAmount_${id}`).value) || 0;
+                totalPerPersonCosts += amount;
+            });
+            
+            // Calculate meals cost per person
+            const mealsDaily = parseFloat(document.getElementById('mealsDaily').value) || 50;
+            const mealDays = parseFloat(document.getElementById('mealDays').value) || 2;
+            const mealsPerPerson = mealsDaily * mealDays;
+            
+            // Get other costs
+            const operatorCostPP = tourData.operator.rateUsd || 0;
+            const hotelCostTotal = calculateHotelTotal();
+            const transportCost = tourData.transport.total || 0;
+            const leaderCost = tourData.leader.total || 0;
+            
+            // Create pricing table
+            const tableBody = document.getElementById('pricingTableBody');
+            tableBody.innerHTML = '';
+            
+            let breakEvenSize = 0;
+            let maxProfit = -Infinity;
+            let optimalSize = 0;
+            
+            // Calculate for each group size
+            for (let size = 2; size <= maxGroup; size++) {
+                // Calculate costs
+                const operatorTotal = operatorCostPP * size;
+                const hotelCostPP = hotelCostTotal / size;
+                const transportCostPP = transportCost / size;
+                const fixedCostsPP = totalFixedCosts / size;
+                const leaderCostPP = leaderCost / size;
+                
+                const totalCostPP = operatorCostPP + hotelCostPP + transportCostPP + 
+                                   fixedCostsPP + leaderCostPP + totalPerPersonCosts + mealsPerPerson;
+                
+                const totalCost = totalCostPP * size;
+                
+                // Calculate revenue
+                const finalFee = baseFee + institutionalIncrease;
+                const totalRevenue = finalFee * size;
+                
+                // Calculate profit
+                const profit = totalRevenue - totalCost;
+                const margin = (profit / totalRevenue * 100).toFixed(1);
+                
+                // Track break-even and optimal
+                if (profit >= 0 && breakEvenSize === 0) {
+                    breakEvenSize = size;
+                }
+                
+                if (profit > maxProfit) {
+                    maxProfit = profit;
+                    optimalSize = size;
+                }
+                
+                // Create table row
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${size} pax</td>
+                    <td>$${totalCostPP.toFixed(2)}</td>
+                    <td>$${baseFee.toFixed(2)}</td>
+                    <td>$${finalFee.toFixed(2)}</td>
+                    <td>$${totalRevenue.toFixed(2)}</td>
+                    <td>$${totalCost.toFixed(2)}</td>
+                    <td class="${profit >= 0 ? 'profit-positive' : 'profit-negative'}">
+                        $${profit.toFixed(2)}
+                    </td>
+                    <td class="${profit >= 0 ? 'profit-positive' : 'profit-negative'}">
+                        ${margin}%
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            }
+            
+            // Update summary cards
+            document.getElementById('breakEven').textContent = breakEvenSize > 0 ? `${breakEvenSize} pax` : 'N/A';
+            document.getElementById('optimalSize').textContent = `${optimalSize} pax`;
+            document.getElementById('maxProfit').textContent = `$${maxProfit.toFixed(2)}`;
+            document.getElementById('recommendedFee').textContent = `$${(baseFee + institutionalIncrease).toFixed(2)}`;
+            
+            // Show results
+            document.getElementById('pricingResults').style.display = 'block';
+            document.getElementById('pricingSummary').style.display = 'grid';
+        }
+
+        // Update summary
+        function updateSummary() {
+            // This function can be expanded to update a main dashboard
+            console.log('Summary updated', tourData);
+        }
+
+        // Export functionality
+        function exportData() {
+            // Create CSV content
+            let csvContent = "Tour Pricing Report\n";
+            csvContent += `Tour Name,${document.getElementById('tourName').value || 'Unnamed Tour'}\n`;
+            csvContent += `Dates,${document.getElementById('startDate').value} to ${document.getElementById('endDate').value}\n`;
+            csvContent += `\nPricing Analysis\n`;
+            
+            // Get table data
+            const table = document.getElementById('pricingTable');
+            if (table) {
+                const rows = table.querySelectorAll('tr');
+                rows.forEach(row => {
+                    const cols = row.querySelectorAll('td, th');
+                    const rowData = Array.from(cols).map(col => col.textContent);
+                    csvContent += rowData.join(',') + '\n';
+                });
+            }
+            
+            // Download CSV
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tour_pricing_${Date.now()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Save configuration
+        function saveData() {
+            // Collect all form data
+            collectFormData();
+            
+            // Convert to JSON and download
+            const jsonStr = JSON.stringify(tourData, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tour_config_${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Load configuration
+        function loadData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        tourData = JSON.parse(e.target.result);
+                        populateFormData();
+                        alert('Configuration loaded successfully!');
+                    } catch (err) {
+                        alert('Error loading configuration: ' + err.message);
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // Collect form data into tourData object
+        function collectFormData() {
+            tourData.basic = {
+                name: document.getElementById('tourName').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                nights: parseInt(document.getElementById('numNights').value) || 11,
+                minGroup: parseInt(document.getElementById('minGroup').value) || 6,
+                maxGroup: parseInt(document.getElementById('maxGroup').value) || 14,
+                currency: document.getElementById('currency1').value,
+                exchangeRate: parseFloat(document.getElementById('exchangeRate1').value) || 0.94
+            };
+            
+            tourData.operator = {
+                name: document.getElementById('operatorName').value,
+                rateFor: parseFloat(document.getElementById('operatorRateFor').value) || 0,
+                rateUsd: parseFloat(document.getElementById('operatorRateUsd').value) || 0,
+                foc: parseFloat(document.getElementById('operatorFoc').value) || 0
+            };
+            
+            // Collect other sections...
+        }
+
+        // Populate form data from tourData object
+        function populateFormData() {
+            if (tourData.basic) {
+                document.getElementById('tourName').value = tourData.basic.name || '';
+                document.getElementById('startDate').value = tourData.basic.startDate || '';
+                document.getElementById('endDate').value = tourData.basic.endDate || '';
+                document.getElementById('numNights').value = tourData.basic.nights || 11;
+                document.getElementById('minGroup').value = tourData.basic.minGroup || 6;
+                document.getElementById('maxGroup').value = tourData.basic.maxGroup || 14;
+                document.getElementById('currency1').value = tourData.basic.currency || 'EUR';
+                document.getElementById('exchangeRate1').value = tourData.basic.exchangeRate || 0.94;
+            }
+            
+            if (tourData.operator) {
+                document.getElementById('operatorName').value = tourData.operator.name || '';
+                document.getElementById('operatorRateFor').value = tourData.operator.rateFor || '';
+                document.getElementById('operatorRateUsd').value = tourData.operator.rateUsd || '';
+                document.getElementById('operatorFoc').value = tourData.operator.foc || '';
+            }
+            
+            // Populate other sections...
+        }
+
+        // Initialize default fixed costs on page load
+        window.onload = function() {
+            // Display default fixed costs
+            tourData.fixedCosts.forEach(cost => {
+                const costDiv = document.createElement('div');
+                costDiv.className = 'cost-item';
+                costDiv.innerHTML = `
+                    <div class="cost-details">
+                        <strong>${cost.name}</strong>
+                    </div>
+                    <div class="cost-amount">$${cost.amount}</div>
+                `;
+                document.getElementById('fixedCostsList').appendChild(costDiv);
+            });
+            
+            // Display default per person costs
+            tourData.perPersonCosts.forEach(cost => {
+                const costDiv = document.createElement('div');
+                costDiv.className = 'cost-item';
+                costDiv.innerHTML = `
+                    <div class="cost-details">
+                        <strong>${cost.name}</strong>
+                    </div>
+                    <div class="cost-amount">$${cost.amount}</div>
+                `;
+                document.getElementById('perPersonCostsList').appendChild(costDiv);
+            });
+        };
+
+        // Auto-calculate number of nights when dates change
+        document.getElementById('startDate')?.addEventListener('change', calculateNights);
+        document.getElementById('endDate')?.addEventListener('change', calculateNights);
+
+        function calculateNights() {
+            const startDate = new Date(document.getElementById('startDate').value);
+            const endDate = new Date(document.getElementById('endDate').value);
+            
+            if (startDate && endDate && endDate > startDate) {
+                const nights = Math.floor((endDate - startDate) / (1000 * 60 * 60 * 24));
+                document.getElementById('numNights').value = nights;
+            }
+        }
+    </script>
+</body>
+</html>

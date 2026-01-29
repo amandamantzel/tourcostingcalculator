@@ -1,0 +1,121 @@
+{
+  "tourName": "Mont Blanc Adventure Trek",
+  "description": "Example configuration for a 11-day hiking tour in the Mont Blanc region",
+  "basic": {
+    "name": "Mont Blanc Adventure Trek",
+    "startDate": "2025-07-15",
+    "endDate": "2025-07-26",
+    "nights": 11,
+    "minGroup": 6,
+    "maxGroup": 14,
+    "currency": "EUR",
+    "exchangeRate": 0.94
+  },
+  "operator": {
+    "name": "Alps Adventure Company",
+    "rateFor": 2800,
+    "rateUsd": 2978.72,
+    "foc": 0
+  },
+  "hotels": [
+    {
+      "name": "Hotel Mont Blanc",
+      "nights": 3,
+      "rate": 180,
+      "currency": "EUR"
+    },
+    {
+      "name": "Alpine Lodge Chamonix",
+      "nights": 4,
+      "rate": 150,
+      "currency": "EUR"
+    },
+    {
+      "name": "Mountain Hut Argentiere",
+      "nights": 4,
+      "rate": 85,
+      "currency": "EUR"
+    }
+  ],
+  "transport": {
+    "dailyRate": 280,
+    "days": 12,
+    "fuel": 450,
+    "driverAccom": 600,
+    "total": 4410
+  },
+  "meals": {
+    "dailyRate": 55,
+    "days": 3,
+    "total": 165
+  },
+  "fixedCosts": [
+    {
+      "name": "Guide Insurance",
+      "amount": 380
+    },
+    {
+      "name": "Extra hotel night guide",
+      "amount": 200
+    },
+    {
+      "name": "Guide pre-trip meals",
+      "amount": 120
+    },
+    {
+      "name": "Local transportation",
+      "amount": 180
+    },
+    {
+      "name": "Local guide tips",
+      "amount": 800
+    },
+    {
+      "name": "Mountain refuge fees",
+      "amount": 300
+    },
+    {
+      "name": "Emergency equipment",
+      "amount": 150
+    }
+  ],
+  "perPersonCosts": [
+    {
+      "name": "Cable car passes",
+      "amount": 75
+    },
+    {
+      "name": "Trail maps and guides",
+      "amount": 25
+    },
+    {
+      "name": "Welcome dinner drinks",
+      "amount": 35
+    },
+    {
+      "name": "Group photos",
+      "amount": 15
+    }
+  ],
+  "leader": {
+    "salary": 120,
+    "days": 12,
+    "accommodation": 2400,
+    "airfare": 850,
+    "meals": 180,
+    "numLeaders": 1,
+    "total": 4870
+  },
+  "pricing": {
+    "baseFee": 5800,
+    "institutionalIncrease": 75,
+    "singleSupplement": 950
+  },
+  "notes": [
+    "This configuration represents a premium Mont Blanc trekking tour",
+    "Includes accommodation mix from hotels to mountain huts",
+    "Transport includes private van for entire tour duration", 
+    "Leader costs include international flights and full expenses",
+    "Single supplement accounts for hotel room differences"
+  ]
+}
